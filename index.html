@@ -543,6 +543,192 @@
       .progress { display: none; }
       header { flex-direction: column; align-items: flex-start; }
     }
+
+    @media (max-width: 768px) {
+      body { overflow-y: auto; }
+      
+      .frame {
+        padding: 20px 16px;
+        min-height: 100vh;
+        height: auto;
+      }
+
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .badge {
+        padding: 8px 12px;
+        font-size: 13px;
+      }
+
+      .pill {
+        padding: 8px 12px;
+        font-size: 13px;
+      }
+
+      .slides {
+        border-radius: calc(var(--radius) * 0.8);
+        min-height: auto;
+      }
+
+      .slide {
+        padding: 24px 20px 32px;
+        gap: 20px;
+        min-height: auto;
+      }
+
+      .title {
+        font-size: clamp(24px, 6vw, 32px);
+        margin-bottom: 10px;
+      }
+
+      .subtitle {
+        font-size: 15px;
+        margin-bottom: 16px;
+      }
+
+      .card {
+        padding: 14px 16px;
+        font-size: 14px;
+      }
+
+      .grid-two {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .stack {
+        gap: 12px;
+      }
+
+      .image-container {
+        min-height: 200px;
+        max-height: 250px;
+      }
+
+      .slide-image {
+        min-height: 200px;
+      }
+
+      .slide.has-image.full .image-container {
+        min-height: 250px;
+        max-height: 300px;
+      }
+
+      .slide.has-image.full .slide-image {
+        min-height: 250px;
+      }
+
+      .table {
+        font-size: 13px;
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .table th,
+      .table td {
+        padding: 10px 12px;
+        white-space: nowrap;
+      }
+
+      ul, ol {
+        padding-left: 18px;
+        font-size: 14px;
+      }
+
+      .footer {
+        flex-direction: column;
+        gap: 12px;
+        align-items: stretch;
+      }
+
+      .controls {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      button {
+        padding: 10px 16px;
+        font-size: 14px;
+        flex: 1;
+      }
+
+      .dots {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .progress {
+        display: block;
+        height: 4px;
+      }
+
+      .aside {
+        padding: 16px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .frame {
+        padding: 16px 12px;
+      }
+
+      .slide {
+        padding: 20px 16px 28px;
+      }
+
+      .title {
+        font-size: 22px;
+      }
+
+      .subtitle {
+        font-size: 14px;
+      }
+
+      .card {
+        padding: 12px 14px;
+        font-size: 13px;
+      }
+
+      .badge {
+        font-size: 12px;
+        padding: 6px 10px;
+      }
+
+      .pill {
+        font-size: 12px;
+        padding: 6px 10px;
+      }
+
+      button {
+        padding: 10px 12px;
+        font-size: 13px;
+      }
+
+      .table {
+        font-size: 12px;
+      }
+
+      .table th,
+      .table td {
+        padding: 8px 10px;
+      }
+
+      .image-container {
+        min-height: 180px;
+        max-height: 220px;
+      }
+
+      .slide-image {
+        min-height: 180px;
+      }
+    }
   </style>
 </head>
 <body>
