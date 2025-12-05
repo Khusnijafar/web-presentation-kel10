@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Empat Peran Guru Berkualitas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1021;
+      --card: rgba(255, 255, 255, 0.08);
+      --card-strong: rgba(255, 255, 255, 0.12);
+      --text: #f7f9fb;
+      --muted: #c3c8d4;
+      --accent: #7ce7ff;
+      --accent-2: #ffb86c;
+      --radius: 18px;
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at 20% 20%, #14213d 0, #0b1021 25%, #0b0c1d 60%),
+                  radial-gradient(circle at 80% 0%, rgba(124, 231, 255, 0.2), transparent 30%),
+                  radial-gradient(circle at 40% 80%, rgba(255, 184, 108, 0.15), transparent 30%),
+                  #0b1021;
+      min-height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 10% 20%, rgba(124, 231, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 90% 80%, rgba(255, 184, 108, 0.08) 0%, transparent 50%);
+      animation: backgroundShift 20s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes backgroundShift {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.8; transform: scale(1.1); }
+    }
+
+    .frame {
+      position: relative;
+      height: 100vh;
+      padding: 40px 60px 32px;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      gap: 24px;
+      z-index: 1;
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .badge {
+      padding: 10px 14px;
+      background: linear-gradient(120deg, rgba(124, 231, 255, 0.25), rgba(255, 184, 108, 0.25));
+      color: #e8f5ff;
+      font-weight: 600;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2), 0 0 20px rgba(124, 231, 255, 0.2);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+      animation: pulseGlow 3s ease-in-out infinite;
+    }
+
+    .badge:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.3), 0 0 30px rgba(124, 231, 255, 0.4);
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 10px 30px rgba(0,0,0,0.2), 0 0 20px rgba(124, 231, 255, 0.2); }
+      50% { box-shadow: 0 10px 30px rgba(0,0,0,0.2), 0 0 30px rgba(124, 231, 255, 0.3); }
+    }
+
+    .badge::before {
+      content: '●';
+      font-size: 10px;
+      color: var(--accent);
+      animation: blink 2s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .slides {
+      position: relative;
+      overflow: hidden;
+      border-radius: calc(var(--radius) * 1.4);
+      box-shadow: var(--shadow);
+      background: rgba(255, 255, 255, 0.02);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .slides-inner {
+      display: flex;
+      height: 100%;
+      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .slide {
+      min-width: 100%;
+      padding: 48px 52px 56px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: start;
+      opacity: 0;
+      animation: slideIn 0.6s ease-out forwards;
+    }
+
+    .slide.active {
+      opacity: 1;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .full {
+      grid-template-columns: 1fr;
+    }
+
+    .title {
+      font-family: 'Playfair Display', 'Inter', serif;
+      font-size: clamp(34px, 4vw, 44px);
+      line-height: 1.15;
+      margin: 0 0 12px;
+      letter-spacing: 0.4px;
+      background: linear-gradient(135deg, #f7f9fb 0%, #c3c8d4 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: titleFadeIn 0.8s ease-out 0.2s both;
+    }
+
+    @keyframes titleFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .subtitle {
+      font-size: 18px;
+      color: var(--muted);
+      margin: 0 0 18px;
+      max-width: 640px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+
+    ul, ol {
+      margin: 10px 0 0;
+      padding-left: 20px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    li {
+      animation: listItemFadeIn 0.5s ease-out both;
+      animation-delay: calc(var(--item-index, 0) * 0.1s);
+      transition: all 0.3s ease;
+    }
+
+    li:hover {
+      color: var(--accent);
+      transform: translateX(8px);
+    }
+
+    li + li { margin-top: 6px; }
+
+    @keyframes listItemFadeIn {
+      from {
+        opacity: 0;
+        transform: translateX(-15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+      box-shadow: 0 16px 45px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      animation: cardFadeIn 0.6s ease-out both;
+      animation-delay: calc(var(--delay, 0) * 0.1s);
+    }
+
+    .card:hover {
+      transform: translateY(-4px) scale(1.02);
+      border-color: rgba(124, 231, 255, 0.3);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 0 0 30px rgba(124, 231, 255, 0.15);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    @keyframes cardFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .stack {
+      display: grid;
+      gap: 14px;
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .highlight {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      color: var(--muted);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .table th, .table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.02);
+      text-align: left;
+      transition: all 0.3s ease;
+    }
+
+    .table tbody tr {
+      animation: rowFadeIn 0.5s ease-out both;
+      animation-delay: calc(var(--row-index, 0) * 0.1s);
+    }
+
+    .table tbody tr:hover {
+      background: rgba(124, 231, 255, 0.08);
+      transform: translateX(4px);
+    }
+
+    @keyframes rowFadeIn {
+      from {
+        opacity: 0;
+        transform: translateX(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .table th {
+      background: rgba(124, 231, 255, 0.06);
+      color: #e8f5ff;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .aside {
+      align-self: stretch;
+      background: var(--card-strong);
+      border-radius: var(--radius);
+      padding: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: grid;
+      gap: 12px;
+    }
+
+    .aside h4 {
+      margin: 0;
+      color: var(--accent);
+      letter-spacing: 0.3px;
+    }
+
+    .slide-image {
+      width: 100%;
+      height: 100%;
+      min-height: 300px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: block;
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      animation: imageZoomIn 0.8s ease-out 0.3s both;
+    }
+
+    .image-container:hover .slide-image {
+      transform: scale(1.05);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), 0 0 40px rgba(124, 231, 255, 0.2);
+    }
+
+    @keyframes imageZoomIn {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .image-container {
+      align-self: stretch;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--card);
+      min-height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .slide.has-image {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .slide.has-image.full {
+      grid-template-columns: 1fr;
+    }
+
+    .slide.has-image.full .image-container {
+      max-height: 400px;
+      min-height: 350px;
+      margin-top: 24px;
+      width: 100%;
+    }
+
+    .slide.has-image.full .slide-image {
+      min-height: 350px;
+    }
+
+    @media (max-width: 1024px) {
+      .slide.has-image {
+        grid-template-columns: 1fr;
+      }
+      .slide.has-image .image-container {
+        order: -1;
+        max-height: 250px;
+      }
+    }
+
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .controls {
+      display: inline-flex;
+      gap: 10px;
+    }
+
+    button {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    button::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(124, 231, 255, 0.2);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      border-color: rgba(124, 231, 255, 0.6);
+      box-shadow: 0 8px 25px rgba(124, 231, 255, 0.3);
+    }
+
+    button:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .dots {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid transparent;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+    }
+
+    .dot:hover {
+      transform: scale(1.3);
+      background: rgba(124, 231, 255, 0.5);
+    }
+
+    .dot.active {
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(124, 231, 255, 0.16), 0 0 20px rgba(124, 231, 255, 0.4);
+      border-color: rgba(124, 231, 255, 0.6);
+      transform: scale(1.2);
+      animation: dotPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { box-shadow: 0 0 0 6px rgba(124, 231, 255, 0.16), 0 0 20px rgba(124, 231, 255, 0.4); }
+      50% { box-shadow: 0 0 0 8px rgba(124, 231, 255, 0.2), 0 0 30px rgba(124, 231, 255, 0.6); }
+    }
+
+    .progress {
+      position: relative;
+      height: 6px;
+      flex: 1;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress span {
+      position: absolute;
+      height: 100%;
+      left: 0;
+      top: 0;
+      width: 0%;
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      border-radius: 999px;
+      transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 0 10px rgba(124, 231, 255, 0.5);
+    }
+
+    .progress span::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      right: 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      animation: shimmer 2s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    @media (max-width: 1024px) {
+      .frame { padding: 28px 24px; }
+      .slide { grid-template-columns: 1fr; padding: 32px 26px 38px; }
+      .slides { border-radius: var(--radius); }
+      .progress { display: none; }
+      header { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <header>
+      <div>
+        <div class="badge">Presentasi · Kelompok 10</div>
+      </div>
+      <div class="pill">Gunakan ← → untuk navigasi</div>
+    </header>
+
+    <section class="slides" aria-live="polite">
+      <div class="slides-inner" id="slides">
+        <article class="slide has-image">
+          <div>
+            <p class="pill">Halaman 1</p>
+            <h1 class="title">Empat Peran Guru Berkualitas</h1>
+            <p class="subtitle">Deskripsi tentang sikap dan perilaku profesional, manajerial, administratif, dan akademik dari guru</p>
+            <div class="stack">
+              <div class="card"><strong>Kelompok 10</strong> · Pendidikan MIPA</div>
+            </div>
+          </div>
+          <div class="image-container">
+            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&q=80" alt="Guru mengajar" class="slide-image" />
+          </div>
+        </article>
+
+        <article class="slide full">
+          <div>
+            <p class="pill">Halaman 2</p>
+            <h2 class="title">Daftar Nama Kelompok</h2>
+            <ol>
+              <li>Sulistya Ningsih — 20257270177</li>
+              <li>Setia I B Sinambela — 20257270104</li>
+              <li>Khusni Ja'far — 20257270264</li>
+              <li>Maya Rosmayani Wahidah — 20257270205</li>
+              <li>Jajang Pirmansyah — 20257270206</li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="slide has-image">
+          <div>
+            <p class="pill">Halaman 3</p>
+            <h2 class="title">Apa yang membuat Guru Hebat?</h2>
+            <div class="stack">
+              <div class="card">Keseimbangan <span class="highlight">sikap</span> (nilai internal) dan <span class="highlight">perilaku</span> (aksi nyata) dalam empat peran utama.</div>
+              <div class="grid-two">
+                <div class="card">Fokus pada peserta didik dan dampak pembelajaran.</div>
+                <div class="card">Konsistensi etika, manajemen, administrasi, dan akademik.</div>
+              </div>
+            </div>
+          </div>
+          <div class="image-container">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800&q=80" alt="Guru hebat" class="slide-image" />
+          </div>
+        </article>
+
+        <article class="slide has-image">
+          <div>
+            <p class="pill">Halaman 4</p>
+            <h2 class="title">Empat Peran Kunci</h2>
+            <p class="subtitle">Landasan perilaku dan kinerja guru berkualitas.</p>
+            <div class="stack">
+              <div class="card"><strong>Profesional:</strong> Etika dan integritas sebagai teladan.</div>
+              <div class="card"><strong>Manajerial:</strong> Mengelola lingkungan belajar yang produktif.</div>
+              <div class="card"><strong>Administratif:</strong> Struktur, dokumentasi, dan akuntabilitas.</div>
+              <div class="card"><strong>Akademik:</strong> Penguasaan materi dan pedagogi.</div>
+            </div>
+          </div>
+          <div class="image-container">
+            <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800&q=80" alt="Empat peran guru" class="slide-image" />
+          </div>
+        </article>
+
+        <article class="slide has-image">
+          <div>
+            <p class="pill">Halaman 5</p>
+            <h2 class="title">Sikap Profesional Guru</h2>
+            <p class="subtitle">Membimbing dengan integritas</p>
+            <div class="stack">
+              <div class="card"><strong>Peran Profesional:</strong> Komitmen etika, tanggung jawab, dan pengembangan peserta didik sebagai landasan utama.</div>
+              <div class="card">Guru bertindak konsisten sebagai teladan moral dan akademik.</div>
+            </div>
+          </div>
+          <div class="image-container">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&q=80" alt="Profesionalisme guru" class="slide-image" />
+          </div>
+        </article>
+
+        <article class="slide">
+          <div>
+            <p class="pill">Halaman 6</p>
+            <h2 class="title">Sikap vs Perilaku Profesional</h2>
+            <div class="grid-two">
+              <div class="card">
+                <strong>Sikap:</strong>
+                <ul>
+                  <li>Integritas & tanggung jawab</li>
+                  <li>Komitmen berkelanjutan</li>
+                  <li>Menghargai keberagaman</li>
+                </ul>
+              </div>
+              <div class="card">
+                <strong>Perilaku:</strong>
+                <ul>
+                  <li>Menyiapkan pelajaran dengan matang</li>
+                  <li>Menjadi teladan nyata</li>
+                  <li>Menilai secara objektif</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="slide has-image">
+          <div>
+            <p class="pill">Halaman 7</p>
+            <h2 class="title">Sikap dan Perilaku Manajerial Guru</h2>
+            <p class="subtitle">Mengarahkan lingkungan belajar</p>
+            <div class="stack">
+              <div class="card"><strong>Peran Manajerial:</strong> Merencanakan, mengorganisasi, dan mengarahkan kegiatan kelas demi lingkungan belajar yang produktif.</div>
+            </div>
+          </div>
+          <div class="image-container">
+            <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800&h=600&fit=crop&q=80" alt="Manajemen kelas" class="slide-image" />
+          </div>
+        </article>
+
+        <article class="slide">
+          <div>
+            <p class="pill">Halaman 8</p>
+            <h2 class="title">Detail Sikap & Perilaku Manajerial</h2>
+            <div class="grid-two">
+              <div class="card">
+                <strong>Sikap:</strong>
+                <ul>
+                  <li>Pola pikir perencanaan</li>
+                  <li>Kepemimpinan positif</li>
+                  <li>Fleksibilitas terhadap dinamika kelas</li>
+                </ul>
+              </div>
+              <div class="card">
+                <strong>Perilaku:</strong>
+                <ul>
+                  <li>Mengelola waktu & sumber daya</li>
+                  <li>Memantau kemajuan siswa</li>
+                  <li>Berkomunikasi dengan orang tua</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="slide has-image">
+          <div>
+            <p class="pill">Halaman 9</p>
+            <h2 class="title">Sikap dan Perilaku Administratif</h2>
+            <p class="subtitle">Memastikan struktur dan akuntabilitas</p>
+            <div class="stack">
+              <div class="card">Tugas administratif menyediakan bukti terdokumentasi bahwa pembelajaran direncanakan dan dievaluasi sesuai standar.</div>
+            </div>
+          </div>
+          <div class="image-container">
+            <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800&q=80" alt="Dokumentasi administratif" class="slide-image" />
+          </div>
+        </article>
+
+        <article class="slide full">
+          <div>
+            <p class="pill">Halaman 10</p>
+            <h2 class="title">Dokumentasi Administratif</h2>
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Dokumentasi Administratif</th>
+                  <th>Tujuan</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Program Tahunan (Prota)</td>
+                  <td>Perencanaan tahunan</td>
+                </tr>
+                <tr>
+                  <td>Program Semester (Prosem)</td>
+                  <td>Perencanaan semester</td>
+                </tr>
+                <tr>
+                  <td>Modul Ajar (RPP)</td>
+                  <td>Perencanaan pembelajaran</td>
+                </tr>
+                <tr>
+                  <td>Jurnal dan Laporan</td>
+                  <td>Dokumentasi & akuntabilitas</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="slide full">
+          <div>
+            <p class="pill">Halaman 11</p>
+            <h2 class="title">Perilaku Administratif Utama</h2>
+            <div class="grid-two">
+              <div class="card"><strong>Disiplin</strong> — konsisten memenuhi tenggat.</div>
+              <div class="card"><strong>Ketelitian</strong> — data dan catatan akurat.</div>
+              <div class="card"><strong>Kepatuhan</strong> — mengikuti prosedur & standar.</div>
+              <div class="card"><strong>Tanggung Jawab</strong> — memastikan arsip mudah ditelusuri.</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="slide has-image">
+          <div>
+            <p class="pill">Halaman 12</p>
+            <h2 class="title">Sikap dan Perilaku Akademik</h2>
+            <p class="subtitle">Menyampaikan pengetahuan</p>
+            <div class="stack">
+              <div class="card"><strong>Peran Akademik:</strong> Penguasaan materi dan keterampilan pedagogis untuk pengalaman belajar yang efektif dan bermakna.</div>
+              <div class="card">Guru merancang evaluasi, memberi umpan balik, dan menyesuaikan strategi belajar.</div>
+            </div>
+          </div>
+          <div class="image-container">
+            <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=800&q=80" alt="Pembelajaran akademik" class="slide-image" />
+          </div>
+        </article>
+
+        <article class="slide has-image full">
+          <div>
+            <p class="pill">Halaman 13</p>
+            <h2 class="title">Kesimpulan</h2>
+            <div class="stack">
+              <div class="card">Guru hebat menyeimbangkan sikap dan perilaku di ranah profesional, manajerial, administratif, dan akademik.</div>
+              <div class="card">Kolaborasi, refleksi, dan dokumentasi menjaga mutu pembelajaran secara berkelanjutan.</div>
+            </div>
+          </div>
+          <div class="image-container">
+            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&h=500&fit=crop&q=80" alt="Kesimpulan" class="slide-image" />
+          </div>
+        </article>
+
+        <article class="slide has-image full">
+          <div>
+            <p class="pill">Halaman 14</p>
+            <h2 class="title">Penutup</h2>
+            <p class="subtitle">Terima kasih. Diskusi dan tanya jawab.</p>
+            <div class="card">Mari bersama membangun ekosistem belajar yang etis, terencana, tertib, dan bermakna.</div>
+          </div>
+          <div class="image-container">
+            <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800&q=80" alt="Penutup" class="slide-image" />
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="controls">
+        <button id="prev">← Sebelumnya</button>
+        <button id="next">Berikutnya →</button>
+      </div>
+      <div class="progress"><span id="progress"></span></div>
+      <div class="dots" id="dots"></div>
+    </footer>
+  </div>
+
+  <script>
+    const slides = document.querySelectorAll('.slide');
+    const inner = document.getElementById('slides');
+    const prev = document.getElementById('prev');
+    const next = document.getElementById('next');
+    const dots = document.getElementById('dots');
+    const progress = document.getElementById('progress');
+    let index = 0;
+
+    const update = () => {
+      inner.style.transform = `translateX(-${index * 100}%)`;
+      progress.style.width = `${((index + 1) / slides.length) * 100}%`;
+      document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === index));
+      
+      // Animate slide content
+      slides.forEach((slide, i) => {
+        const isActive = i === index;
+        slide.classList.toggle('active', isActive);
+        
+        if (isActive) {
+          // Animate cards
+          const cards = slide.querySelectorAll('.card');
+          cards.forEach((card, idx) => {
+            card.style.setProperty('--delay', idx);
+          });
+          
+          // Animate list items
+          const listItems = slide.querySelectorAll('li');
+          listItems.forEach((item, idx) => {
+            item.style.setProperty('--item-index', idx);
+          });
+          
+          // Animate table rows
+          const tableRows = slide.querySelectorAll('.table tbody tr');
+          tableRows.forEach((row, idx) => {
+            row.style.setProperty('--row-index', idx);
+          });
+        }
+      });
+    };
+
+    slides.forEach((_, i) => {
+      const dot = document.createElement('div');
+      dot.className = 'dot';
+      dot.addEventListener('click', () => { index = i; update(); });
+      dots.appendChild(dot);
+    });
+
+    prev.addEventListener('click', () => { index = (index - 1 + slides.length) % slides.length; update(); });
+    next.addEventListener('click', () => { index = (index + 1) % slides.length; update(); });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { next.click(); }
+      if (e.key === 'ArrowLeft') { prev.click(); }
+    });
+
+    // Initialize first slide
+    slides[0].classList.add('active');
+    slides[0].querySelectorAll('.card').forEach((card, idx) => {
+      card.style.setProperty('--delay', idx);
+    });
+    
+    update();
+  </script>
+</body>
+</html>
+
